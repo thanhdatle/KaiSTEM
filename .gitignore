@@ -6,3 +6,6 @@
 *.swp
 .idea/
 .vscode/
+
+# python
+__pycache__/
