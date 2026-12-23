@@ -10,16 +10,17 @@
 <script src="../assets/theme.js" defer></script>
 <style>
 /* Story cards: one big tap target, like the hub's track cards */
-.day.tale { position: relative; grid-template-columns: 1fr; }
+.days.tales { grid-template-columns: minmax(0, 1fr); }
+.day.tale { position: relative; grid-template-columns: minmax(0, 1fr); }
 .day.tale h3, .day.tale .day-body { grid-column: 1; }
-.day.tale .badge { grid-row: auto; justify-self: start; margin-bottom: 0.35rem; }
+.day.tale .badge { grid-row: auto; justify-self: start; margin-bottom: 0.35rem; white-space: normal; text-align: left; }
 .day.tale img { width: 100%; height: auto; border-radius: var(--radius); margin: 0.2rem 0 0.6rem; }
 .day.tale h3 a { text-decoration: none; }
 .day.tale h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-clay); }
 .day.tale:has(a:focus-visible) { outline: 3px solid var(--accent-deep); outline-offset: 3px; }
 .day.tale:active { transform: scale(0.97); }
 @media (min-width: 46rem) {
-  .days.tales { grid-template-columns: repeat(3, 1fr); }
+  .days.tales { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .day.tale:active { transform: none; } }
 </style>
@@ -51,6 +52,274 @@
   out."</em> Little ones love knowing what comes next.</p>
   <p><strong>Kai has jobs.</strong> Every story has a line to chant and a hands-free action he can
   do from his car seat — counting, snap-claps, flapping wings. Pause and let him fill them in.</p>
+</div>
+
+<h2 id="books">Picture books · flip through together</h2>
+<p>For home, bedtime or a passenger seat — swipe the pages like a real book, or tap
+<strong>Full screen</strong>. Hold the phone sideways and it opens like a book.</p>
+
+<div class="days tales">
+  <article class="day tale">
+    <div class="badge">32 · Tibet · picture book</div>
+    <img src="art/plop-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0032-plop.html">💦 Plop!</a></h3>
+    <div class="day-body">
+      <p>Something goes PLOP in the lake, and soon rabbits, monkey, fox, goat, deer and even elephant are running, until a calm wild ox asks who actually saw it.
+      <em>"Run, run! Plop is coming!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">31 · Zambia and Congo · picture book</div>
+    <img src="art/nametree-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0031-the-name-of-the-tree.html">🐢 The Name of the Tree</a></h3>
+    <div class="day-body">
+      <p>The fruit falls only for someone who can say the tree's name. Fast Hare forgets it, the buffaloes forget it, and slow Tortoise says it with every step.
+      <em>"Step… step… U-wun-ge-le-ma!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">30 · Portugal · picture book</div>
+    <img src="art/soup-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0030-stone-soup.html">🍲 Stone Soup</a></h3>
+    <div class="day-body">
+      <p>A hungry friar makes soup from a stone. It only needs a little bit of salt… and a cabbage… and a potato or three.
+      <em>"Stir, stir, stir… Mmmm!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">29 · Iran · picture book</div>
+    <img src="art/pumpkin-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0029-the-rolling-pumpkin.html">🎃 The Rolling Pumpkin</a></h3>
+    <div class="day-body">
+      <p>Three hungry animals are waiting on the road home, so clever Grandma climbs inside a great big pumpkin.
+      <em>"Roll, roll, roll!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">28 · Vietnam · picture book</div>
+    <img src="art/toad-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0028-the-toad-who-called-the-rain.html">🐸 The Toad Who Called the Rain</a></h3>
+    <div class="day-body">
+      <p>A little toad climbs to the sky to ask for the rain back, and five friends come too. Vietnam's own rain-making noise.
+      <em>"Ken-ket! Ken-ket!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">27 · Vietnam · picture book</div>
+    <img src="art/lac-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0027-lac-long-quan-and-au-co.html">🐉 Lạc Long Quân and Âu Cơ</a></h3>
+    <div class="day-body">
+      <p>A dragon from the sea and a fairy from the mountains — and one hundred eggs in a single bundle. The long edition, in six short parts.
+      <em>"Bố ơi, Bố ơi! Come and help us!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">26 · Puerto Rico · picture book</div>
+    <img src="art/juanbobo-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0026-juan-bobo-and-the-pig.html">🐷 Juan Bobo and the Pig</a></h3>
+    <div class="day-body">
+      <p>Juan Bobo dresses the pig for church — dress, earrings, shoes and all. Then she spots the mud…
+      <em>"Oink, oink! Squeal!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">25 · Türkiye · picture book</div>
+    <img src="art/coat-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0025-eat-my-coat-eat.html">🧥 Eat, My Coat, Eat!</a></h3>
+    <div class="day-body">
+      <p>Nobody greets Hodja in his dusty clothes — so he comes back in a fancy coat, and feeds the coat the soup.
+      <em>"Eat, my coat, eat!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">24 · Cherokee · picture book</div>
+    <img src="art/waterspider-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0024-water-spider-brings-the-fire.html">🕷️ Water Spider Brings the Fire</a></h3>
+    <div class="day-body">
+      <p>The world is cold and the fire is on an island. Big birds try and fail — then tiny Water Spider says, "I will!"
+      <em>"Skate, skate, skate across the water!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">23 · Greece · picture book</div>
+    <img src="art/lionmouse-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0023-the-lion-and-the-mouse.html">🐭 The Lion and the Mouse</a></h3>
+    <div class="day-body">
+      <p>A big lion lets a tiny mouse go — and one day she comes back to help him.
+      <em>"Nibble, nibble, SNIP!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">22 · Malaysia &amp; Indonesia · picture book</div>
+    <img src="art/kancil-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0022-mouse-deer-and-the-crocodiles.html">🦌 Mouse-deer and the Crocodiles</a></h3>
+    <div class="day-body">
+      <p>Tiny Kancil wants to cross a river full of crocodiles. His trick? Counting them!
+      <em>"Hop! Hop! Hop! One! Two! Three!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">21 · Andes · picture book</div>
+    <img src="art/fox-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0021-the-fox-and-the-sky-feast.html">🦊 The Fox and the Sky Feast</a></h3>
+    <div class="day-body">
+      <p>Condor flies Fox up to a feast in the sky, but Fox forgets his manners — and has to climb all the way down.
+      <em>"Down, down, down the rope I go!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">20 · Arctic · Inuit · picture book</div>
+    <img src="art/raven-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0020-the-owl-and-the-raven.html">🪶 The Owl and the Raven</a></h3>
+    <div class="day-body">
+      <p>Two white birds make each other new clothes — but Raven just won't sit still.
+      <em>"Hop, hop — sit still, Raven!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">19 · Ethiopia · picture book</div>
+    <img src="art/whiskers-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0019-the-lions-whiskers.html">🦁 The Lion's Whiskers</a></h3>
+    <div class="day-body">
+      <p>To win a shy boy's heart, Bizunesh must take three whiskers from a lion — and the secret is patience.
+      <em>"Slowly, slowly, step by step."</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">18 · Philippines · picture book</div>
+    <img src="art/sky-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0018-why-the-sky-is-high.html">☁️ Why the Sky Is High</a></h3>
+    <div class="day-body">
+      <p>Long ago the sky was so low it bonked everyone's heads — until one woman gave it a big push.
+      <em>"Pound, pound, pound the rice — thump!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">17 · Ireland · picture book</div>
+    <img src="art/finn-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0017-finn-mccool-and-the-giants-causeway.html">🍀 Finn McCool and the Giant's Causeway</a></h3>
+    <div class="day-body">
+      <p>A giant builds stepping stones to Scotland — then sees the even bigger giant coming. Quick, Oonagh has a plan!
+      <em>"Stomp, stomp, stomp across the sea!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">16 · Brazil · picture book</div>
+    <img src="art/night-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0016-how-the-night-came.html">🌙 How the Night Came</a></h3>
+    <div class="day-body">
+      <p>Long ago there was only day, and night was kept in a little nut at the bottom of the river. Shh — can you hear it?
+      <em>"Tin-tin-tin… chirr… croak!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">15 · Kenya &amp; Tanzania · picture book</div>
+    <img src="art/longone-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0015-whos-in-rabbits-house.html">🏠 Who's in Rabbit's House?</a></h3>
+    <div class="day-body">
+      <p>A big, booming voice is inside Rabbit's house, and nobody dares go in. Who could it be?
+      <em>"I am the Long One!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">14 · Germany · picture book</div>
+    <img src="art/bremen-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0014-the-town-musicians-of-bremen.html">🎶 The Town Musicians of Bremen</a></h3>
+    <div class="day-body">
+      <p>A donkey, a dog, a cat and a rooster set off to be musicians — and their very loud song gives some robbers a fright.
+      <em>"Come with us to Bremen!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">13 · China · picture book</div>
+    <img src="art/pot-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0013-the-empty-pot.html">🌱 The Empty Pot</a></h3>
+    <div class="day-body">
+      <p>The emperor gives every child a seed. Ping tries and tries, but nothing grows — so he brings his empty pot, and tells the truth.
+      <em>"Grow, little seed, grow!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">12 · Mexico · picture book</div>
+    <img src="art/coyote-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0012-rabbit-and-coyote-and-the-moon-cheese.html">🐇 Rabbit and Coyote and the Moon Cheese</a></h3>
+    <div class="day-body">
+      <p>Clever Rabbit shows hungry Coyote a big round cheese in the pond. All Coyote has to do is drink up the water…
+      <em>"Slurp, slurp, slurp!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">11 · Korea · picture book</div>
+    <img src="art/persimmon-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0011-the-tiger-and-the-dried-persimmon.html">🐯 The Tiger and the Dried Persimmon</a></h3>
+    <div class="day-body">
+      <p>A hungry tiger hears that a baby is scared of nothing, except for one thing. What could be scarier than a tiger?
+      <em>"I'm the biggest, scariest tiger!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">10 · Norway · picture book</div>
+    <img src="art/goats-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0010-the-three-billy-goats-gruff.html">🐐 The Three Billy Goats Gruff</a></h3>
+    <div class="day-body">
+      <p>Three goats, one bridge, and a grumpy troll underneath.
+      <em>"Trip, trap! Trip, trap! Who's that tripping over my bridge?"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">9 · Nigeria · picture book</div>
+    <img src="art/sunmoon-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0009-why-the-sun-and-moon-live-in-the-sky.html">🌙 Why the Sun and the Moon Live in the Sky</a></h3>
+    <div class="day-body">
+      <p>Sun and Moon invite their friend Water to visit — and Water brings all his people.
+      <em>"Can my people come in?"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">8 · Australia · picture book</div>
+    <img src="art/tiddalik-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0008-tiddalik-the-thirsty-frog.html">🐸 Tiddalik the Thirsty Frog</a></h3>
+    <div class="day-body">
+      <p>A frog drinks up all the water in the land — so the animals try to make him laugh it
+      back out. <em>"Gulp, gulp, GULP!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">7 · Russia · picture book</div>
+    <img src="art/turnip-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0007-the-enormous-turnip.html">🥕 The Enormous Turnip</a></h3>
+    <div class="day-body">
+      <p>Grandpa's turnip grows too big to pull — until everyone helps, right down to a tiny
+      mouse. <em>"Heave-ho!"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">6 · Cuba · picture book</div>
+    <img src="art/rooster-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0006-the-rooster-and-the-wedding.html">🐓 The Rooster and the Wedding</a></h3>
+    <div class="day-body">
+      <p>A muddy beak, a wedding to get to, and nobody will help — until the Sun says yes.
+      <em>¡Quiquiriquí!</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">5 · Japan · picture book</div>
+    <img src="art/riceball-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0005-the-rolling-rice-ball.html">🍙 The Rolling Rice Ball</a></h3>
+    <div class="day-body">
+      <p>Grandpa's rice ball rolls into a hole — and tiny voices start to sing.
+      <em>"Rice ball, rice ball, rolly-roll…"</em></p>
+    </div>
+  </article>
+  <article class="day tale">
+    <div class="badge">4 · Ghana · picture book</div>
+    <img src="art/anansi-01.svg" width="800" height="600" alt="" loading="lazy">
+    <h3><a href="0004-anansi-and-the-box-of-stories.html">🕷️ Anansi and the Box of Stories</a></h3>
+    <div class="day-body">
+      <p>A tiny spider climbs a silver thread to the sky and brings every story in the world
+      back down — <em>all the way to you.</em></p>
+    </div>
+  </article>
 </div>
 
 <h2 id="tonight">The three stories · tell them in this order</h2>
@@ -86,274 +355,6 @@
   </article>
 </div>
 
-<h2 id="books">Picture books · flip through together</h2>
-<p>For home, bedtime or a passenger seat — swipe the pages like a real book, or tap
-<strong>Full screen</strong>. Hold the phone sideways and it opens like a book.</p>
-
-<div class="days tales">
-  <article class="day tale">
-    <div class="badge">4 · Ghana · picture book</div>
-    <img src="art/anansi-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0004-anansi-and-the-box-of-stories.html">🕷️ Anansi and the Box of Stories</a></h3>
-    <div class="day-body">
-      <p>A tiny spider climbs a silver thread to the sky and brings every story in the world
-      back down — <em>all the way to you.</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">5 · Japan · picture book</div>
-    <img src="art/riceball-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0005-the-rolling-rice-ball.html">🍙 The Rolling Rice Ball</a></h3>
-    <div class="day-body">
-      <p>Grandpa's rice ball rolls into a hole — and tiny voices start to sing.
-      <em>"Rice ball, rice ball, rolly-roll…"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">6 · Cuba · picture book</div>
-    <img src="art/rooster-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0006-the-rooster-and-the-wedding.html">🐓 The Rooster and the Wedding</a></h3>
-    <div class="day-body">
-      <p>A muddy beak, a wedding to get to, and nobody will help — until the Sun says yes.
-      <em>¡Quiquiriquí!</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">7 · Russia · picture book</div>
-    <img src="art/turnip-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0007-the-enormous-turnip.html">🥕 The Enormous Turnip</a></h3>
-    <div class="day-body">
-      <p>Grandpa's turnip grows too big to pull — until everyone helps, right down to a tiny
-      mouse. <em>"Heave-ho!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">8 · Australia · picture book</div>
-    <img src="art/tiddalik-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0008-tiddalik-the-thirsty-frog.html">🐸 Tiddalik the Thirsty Frog</a></h3>
-    <div class="day-body">
-      <p>A frog drinks up all the water in the land — so the animals try to make him laugh it
-      back out. <em>"Gulp, gulp, GULP!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">9 · Nigeria · picture book</div>
-    <img src="art/sunmoon-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0009-why-the-sun-and-moon-live-in-the-sky.html">🌙 Why the Sun and the Moon Live in the Sky</a></h3>
-    <div class="day-body">
-      <p>Sun and Moon invite their friend Water to visit — and Water brings all his people.
-      <em>"Can my people come in?"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">10 · Norway · picture book</div>
-    <img src="art/goats-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0010-the-three-billy-goats-gruff.html">🐐 The Three Billy Goats Gruff</a></h3>
-    <div class="day-body">
-      <p>Three goats, one bridge, and a grumpy troll underneath.
-      <em>"Trip, trap! Trip, trap! Who's that tripping over my bridge?"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">11 · Korea · picture book</div>
-    <img src="art/persimmon-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0011-the-tiger-and-the-dried-persimmon.html">🐯 The Tiger and the Dried Persimmon</a></h3>
-    <div class="day-body">
-      <p>A hungry tiger hears that a baby is scared of nothing, except for one thing. What could be scarier than a tiger?
-      <em>"I'm the biggest, scariest tiger!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">12 · Mexico · picture book</div>
-    <img src="art/coyote-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0012-rabbit-and-coyote-and-the-moon-cheese.html">🐇 Rabbit and Coyote and the Moon Cheese</a></h3>
-    <div class="day-body">
-      <p>Clever Rabbit shows hungry Coyote a big round cheese in the pond. All Coyote has to do is drink up the water…
-      <em>"Slurp, slurp, slurp!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">13 · China · picture book</div>
-    <img src="art/pot-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0013-the-empty-pot.html">🌱 The Empty Pot</a></h3>
-    <div class="day-body">
-      <p>The emperor gives every child a seed. Ping tries and tries, but nothing grows — so he brings his empty pot, and tells the truth.
-      <em>"Grow, little seed, grow!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">14 · Germany · picture book</div>
-    <img src="art/bremen-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0014-the-town-musicians-of-bremen.html">🎶 The Town Musicians of Bremen</a></h3>
-    <div class="day-body">
-      <p>A donkey, a dog, a cat and a rooster set off to be musicians — and their very loud song gives some robbers a fright.
-      <em>"Come with us to Bremen!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">15 · Kenya &amp; Tanzania · picture book</div>
-    <img src="art/longone-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0015-whos-in-rabbits-house.html">🏠 Who's in Rabbit's House?</a></h3>
-    <div class="day-body">
-      <p>A big, booming voice is inside Rabbit's house, and nobody dares go in. Who could it be?
-      <em>"I am the Long One!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">16 · Brazil · picture book</div>
-    <img src="art/night-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0016-how-the-night-came.html">🌙 How the Night Came</a></h3>
-    <div class="day-body">
-      <p>Long ago there was only day, and night was kept in a little nut at the bottom of the river. Shh — can you hear it?
-      <em>"Tin-tin-tin… chirr… croak!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">17 · Ireland · picture book</div>
-    <img src="art/finn-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0017-finn-mccool-and-the-giants-causeway.html">🍀 Finn McCool and the Giant's Causeway</a></h3>
-    <div class="day-body">
-      <p>A giant builds stepping stones to Scotland — then sees the even bigger giant coming. Quick, Oonagh has a plan!
-      <em>"Stomp, stomp, stomp across the sea!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">18 · Philippines · picture book</div>
-    <img src="art/sky-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0018-why-the-sky-is-high.html">☁️ Why the Sky Is High</a></h3>
-    <div class="day-body">
-      <p>Long ago the sky was so low it bonked everyone's heads — until one woman gave it a big push.
-      <em>"Pound, pound, pound the rice — thump!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">19 · Ethiopia · picture book</div>
-    <img src="art/whiskers-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0019-the-lions-whiskers.html">🦁 The Lion's Whiskers</a></h3>
-    <div class="day-body">
-      <p>To win a shy boy's heart, Bizunesh must take three whiskers from a lion — and the secret is patience.
-      <em>"Slowly, slowly, step by step."</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">20 · Arctic · Inuit · picture book</div>
-    <img src="art/raven-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0020-the-owl-and-the-raven.html">🪶 The Owl and the Raven</a></h3>
-    <div class="day-body">
-      <p>Two white birds make each other new clothes — but Raven just won't sit still.
-      <em>"Hop, hop — sit still, Raven!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">21 · Andes · picture book</div>
-    <img src="art/fox-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0021-the-fox-and-the-sky-feast.html">🦊 The Fox and the Sky Feast</a></h3>
-    <div class="day-body">
-      <p>Condor flies Fox up to a feast in the sky, but Fox forgets his manners — and has to climb all the way down.
-      <em>"Down, down, down the rope I go!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">22 · Malaysia &amp; Indonesia · picture book</div>
-    <img src="art/kancil-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0022-mouse-deer-and-the-crocodiles.html">🦌 Mouse-deer and the Crocodiles</a></h3>
-    <div class="day-body">
-      <p>Tiny Kancil wants to cross a river full of crocodiles. His trick? Counting them!
-      <em>"Hop! Hop! Hop! One! Two! Three!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">23 · Greece · picture book</div>
-    <img src="art/lionmouse-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0023-the-lion-and-the-mouse.html">🐭 The Lion and the Mouse</a></h3>
-    <div class="day-body">
-      <p>A big lion lets a tiny mouse go — and one day she comes back to help him.
-      <em>"Nibble, nibble, SNIP!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">24 · Cherokee · picture book</div>
-    <img src="art/waterspider-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0024-water-spider-brings-the-fire.html">🕷️ Water Spider Brings the Fire</a></h3>
-    <div class="day-body">
-      <p>The world is cold and the fire is on an island. Big birds try and fail — then tiny Water Spider says, "I will!"
-      <em>"Skate, skate, skate across the water!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">25 · Türkiye · picture book</div>
-    <img src="art/coat-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0025-eat-my-coat-eat.html">🧥 Eat, My Coat, Eat!</a></h3>
-    <div class="day-body">
-      <p>Nobody greets Hodja in his dusty clothes — so he comes back in a fancy coat, and feeds the coat the soup.
-      <em>"Eat, my coat, eat!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">26 · Puerto Rico · picture book</div>
-    <img src="art/juanbobo-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0026-juan-bobo-and-the-pig.html">🐷 Juan Bobo and the Pig</a></h3>
-    <div class="day-body">
-      <p>Juan Bobo dresses the pig for church — dress, earrings, shoes and all. Then she spots the mud…
-      <em>"Oink, oink! Squeal!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">27 · Vietnam · picture book</div>
-    <img src="art/lac-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0027-lac-long-quan-and-au-co.html">🐉 Lạc Long Quân and Âu Cơ</a></h3>
-    <div class="day-body">
-      <p>A dragon from the sea and a fairy from the mountains — and one hundred eggs in a single bundle. The long edition, in six short parts.
-      <em>"Bố ơi, Bố ơi! Come and help us!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">28 · Vietnam · picture book</div>
-    <img src="art/toad-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0028-the-toad-who-called-the-rain.html">🐸 The Toad Who Called the Rain</a></h3>
-    <div class="day-body">
-      <p>A little toad climbs to the sky to ask for the rain back, and five friends come too. Vietnam's own rain-making noise.
-      <em>"Ken-ket! Ken-ket!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">29 · Iran · picture book</div>
-    <img src="art/pumpkin-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0029-the-rolling-pumpkin.html">🎃 The Rolling Pumpkin</a></h3>
-    <div class="day-body">
-      <p>Three hungry animals are waiting on the road home, so clever Grandma climbs inside a great big pumpkin.
-      <em>"Roll, roll, roll!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">30 · Portugal · picture book</div>
-    <img src="art/soup-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0030-stone-soup.html">🍲 Stone Soup</a></h3>
-    <div class="day-body">
-      <p>A hungry friar makes soup from a stone. It only needs a little bit of salt… and a cabbage… and a potato or three.
-      <em>"Stir, stir, stir… Mmmm!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">31 · Zambia and Congo · picture book</div>
-    <img src="art/nametree-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0031-the-name-of-the-tree.html">🐢 The Name of the Tree</a></h3>
-    <div class="day-body">
-      <p>The fruit falls only for someone who can say the tree's name. Fast Hare forgets it, the buffaloes forget it, and slow Tortoise says it with every step.
-      <em>"Step… step… U-wun-ge-le-ma!"</em></p>
-    </div>
-  </article>
-  <article class="day tale">
-    <div class="badge">32 · Tibet · picture book</div>
-    <img src="art/plop-01.svg" width="800" height="600" alt="" loading="lazy">
-    <h3><a href="0032-plop.html">💦 Plop!</a></h3>
-    <div class="day-body">
-      <p>Something goes PLOP in the lake, and soon rabbits, monkey, fox, goat, deer and even elephant are running, until a calm wild ox asks who actually saw it.
-      <em>"Run, run! Plop is coming!"</em></p>
-    </div>
-  </article>
-</div>
-
 <div class="box">
   <p class="box-title">About these retellings</p>
   <p>These are all real, old stories — folk tales from around the world, and one Dreaming story from Aboriginal Australia. We kept each story's heart — its chant, its
@@ -366,38 +367,38 @@
 
 <nav class="doc-nav" aria-label="Stories">
   <a href="../index.html">← KaiSTEM hub</a>
-  <a href="0001-the-mitten.html">1 · The Mitten</a>
-  <a href="0002-the-monkey-and-the-crocodile.html">2 · The Monkey and the Crocodile</a>
-  <a href="0003-the-starfruit-tree.html">3 · The Starfruit Tree</a>
-  <a href="0004-anansi-and-the-box-of-stories.html">4 · Anansi</a>
-  <a href="0005-the-rolling-rice-ball.html">5 · The Rolling Rice Ball</a>
-  <a href="0006-the-rooster-and-the-wedding.html">6 · The Rooster and the Wedding</a>
-  <a href="0007-the-enormous-turnip.html">7 · The Enormous Turnip</a>
-  <a href="0008-tiddalik-the-thirsty-frog.html">8 · Tiddalik</a>
-  <a href="0009-why-the-sun-and-moon-live-in-the-sky.html">9 · Sun and Moon</a>
-  <a href="0010-the-three-billy-goats-gruff.html">10 · Billy Goats Gruff</a>
-  <a href="0011-the-tiger-and-the-dried-persimmon.html">11 · Tiger and Persimmon</a>
-  <a href="0012-rabbit-and-coyote-and-the-moon-cheese.html">12 · Rabbit and Coyote</a>
-  <a href="0013-the-empty-pot.html">13 · The Empty Pot</a>
-  <a href="0014-the-town-musicians-of-bremen.html">14 · Bremen Town Musicians</a>
-  <a href="0015-whos-in-rabbits-house.html">15 · Rabbit's House</a>
-  <a href="0016-how-the-night-came.html">16 · How the Night Came</a>
-  <a href="0017-finn-mccool-and-the-giants-causeway.html">17 · Finn McCool and the Giant's Causeway</a>
-  <a href="0018-why-the-sky-is-high.html">18 · Why the Sky Is High</a>
-  <a href="0019-the-lions-whiskers.html">19 · The Lion's Whiskers</a>
-  <a href="0020-the-owl-and-the-raven.html">20 · The Owl and the Raven</a>
-  <a href="0021-the-fox-and-the-sky-feast.html">21 · The Fox and the Sky Feast</a>
-  <a href="0022-mouse-deer-and-the-crocodiles.html">22 · Mouse-deer and the Crocodiles</a>
-  <a href="0023-the-lion-and-the-mouse.html">23 · The Lion and the Mouse</a>
-  <a href="0024-water-spider-brings-the-fire.html">24 · Water Spider Brings the Fire</a>
-  <a href="0025-eat-my-coat-eat.html">25 · Eat, My Coat, Eat!</a>
-  <a href="0026-juan-bobo-and-the-pig.html">26 · Juan Bobo and the Pig</a>
-  <a href="0027-lac-long-quan-and-au-co.html">27 · Lạc Long Quân and Âu Cơ</a>
-  <a href="0028-the-toad-who-called-the-rain.html">28 · The Toad Who Called the Rain</a>
-  <a href="0029-the-rolling-pumpkin.html">29 · The Rolling Pumpkin</a>
-  <a href="0030-stone-soup.html">30 · Stone Soup</a>
-  <a href="0031-the-name-of-the-tree.html">31 · The Name of the Tree</a>
   <a href="0032-plop.html">32 · Plop!</a>
+  <a href="0031-the-name-of-the-tree.html">31 · The Name of the Tree</a>
+  <a href="0030-stone-soup.html">30 · Stone Soup</a>
+  <a href="0029-the-rolling-pumpkin.html">29 · The Rolling Pumpkin</a>
+  <a href="0028-the-toad-who-called-the-rain.html">28 · The Toad Who Called the Rain</a>
+  <a href="0027-lac-long-quan-and-au-co.html">27 · Lạc Long Quân and Âu Cơ</a>
+  <a href="0026-juan-bobo-and-the-pig.html">26 · Juan Bobo and the Pig</a>
+  <a href="0025-eat-my-coat-eat.html">25 · Eat, My Coat, Eat!</a>
+  <a href="0024-water-spider-brings-the-fire.html">24 · Water Spider Brings the Fire</a>
+  <a href="0023-the-lion-and-the-mouse.html">23 · The Lion and the Mouse</a>
+  <a href="0022-mouse-deer-and-the-crocodiles.html">22 · Mouse-deer and the Crocodiles</a>
+  <a href="0021-the-fox-and-the-sky-feast.html">21 · The Fox and the Sky Feast</a>
+  <a href="0020-the-owl-and-the-raven.html">20 · The Owl and the Raven</a>
+  <a href="0019-the-lions-whiskers.html">19 · The Lion's Whiskers</a>
+  <a href="0018-why-the-sky-is-high.html">18 · Why the Sky Is High</a>
+  <a href="0017-finn-mccool-and-the-giants-causeway.html">17 · Finn McCool and the Giant's Causeway</a>
+  <a href="0016-how-the-night-came.html">16 · How the Night Came</a>
+  <a href="0015-whos-in-rabbits-house.html">15 · Rabbit's House</a>
+  <a href="0014-the-town-musicians-of-bremen.html">14 · Bremen Town Musicians</a>
+  <a href="0013-the-empty-pot.html">13 · The Empty Pot</a>
+  <a href="0012-rabbit-and-coyote-and-the-moon-cheese.html">12 · Rabbit and Coyote</a>
+  <a href="0011-the-tiger-and-the-dried-persimmon.html">11 · Tiger and Persimmon</a>
+  <a href="0010-the-three-billy-goats-gruff.html">10 · Billy Goats Gruff</a>
+  <a href="0009-why-the-sun-and-moon-live-in-the-sky.html">9 · Sun and Moon</a>
+  <a href="0008-tiddalik-the-thirsty-frog.html">8 · Tiddalik</a>
+  <a href="0007-the-enormous-turnip.html">7 · The Enormous Turnip</a>
+  <a href="0006-the-rooster-and-the-wedding.html">6 · The Rooster and the Wedding</a>
+  <a href="0005-the-rolling-rice-ball.html">5 · The Rolling Rice Ball</a>
+  <a href="0004-anansi-and-the-box-of-stories.html">4 · Anansi</a>
+  <a href="0003-the-starfruit-tree.html">3 · The Starfruit Tree</a>
+  <a href="0002-the-monkey-and-the-crocodile.html">2 · The Monkey and the Crocodile</a>
+  <a href="0001-the-mitten.html">1 · The Mitten</a>
 </nav>
 
 </body>
