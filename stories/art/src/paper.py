@@ -1,25 +1,72 @@
 #!/usr/bin/env python3
 """Shared paper-cut parts for the flip-book art: strokes, people, sitting and running animals, scenery.
 
-Used by toad_gen.py, pumpkin_gen.py and stonesoup_gen.py. Every figure's origin (x, y) is the
+Used by most books from 28 on. Call craft() first (books 34 on) for the papercraft look: every
+sizeable piece is its own layer of cut card, with a pale cut edge and a small shadow, under paper
+grain. Without craft() the output is the older flat paper-cut style, unchanged. Every figure's origin (x, y) is the
 ground between its feet; y grows downwards, so figures are drawn at negative y.
 """
+import re
+
 INK, CHEEK, LIP = "#2B2320", "#F0705F", "#8E3B33"
+_STYLE = {"craft": False}
+
+
+def craft() -> None:
+    """Switch this process to the papercraft look. Call it once, before drawing anything."""
+    _STYLE["craft"] = True
+
+
+def _layer(shape: str) -> str:
+    """A cut piece of card: soft shadow below, a pale edge around. shape: an element with no fill, ending in '/>'."""
+    bare = shape[:-2]
+    return f'{bare} fill="#1B1B33" opacity=".2" transform="translate(1.6 3.4)"/>', f'{bare} fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="1.5"/>'
 
 
 # ---------------------------------------------------------------- primitives
 def stroke(d: str, col: str = INK, w: float = 5, op: float = 1) -> str:
     o = f' opacity="{op}"' if op != 1 else ""
-    return f'<path d="{d}" stroke="{col}" stroke-width="{w}" fill="none" stroke-linecap="round" stroke-linejoin="round"{o}/>'
+    under = ""
+    if _STYLE["craft"] and w >= 14 and op == 1:
+        under = f'<path d="{d}" stroke="#1B1B33" stroke-width="{w}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".18" transform="translate(1.6 3.4)"/>'
+    return under + f'<path d="{d}" stroke="{col}" stroke-width="{w}" fill="none" stroke-linecap="round" stroke-linejoin="round"{o}/>'
 
 
 def ell(x: float, y: float, rx: float, ry: float, col: str, op: float = 1) -> str:
     o = f' opacity="{op}"' if op != 1 else ""
+    if _STYLE["craft"] and min(rx, ry) >= 14 and op == 1:
+        under, edge = _layer(f'<ellipse cx="{x:g}" cy="{y:g}" rx="{rx:g}" ry="{ry:g}"/>')
+        return under + f'<ellipse cx="{x:g}" cy="{y:g}" rx="{rx:g}" ry="{ry:g}" fill="{col}"/>' + edge
     return f'<ellipse cx="{x:g}" cy="{y:g}" rx="{rx:g}" ry="{ry:g}" fill="{col}"{o}/>'
 
 
-def path(d: str, col: str, shadow: bool = False) -> str:
+def path(d: str, col: str, shadow: bool = False, flat: bool = False) -> str:
+    """A filled shape. flat: a printed detail (a mouth, a stripe) rather than a separate piece of card."""
+    if _STYLE["craft"] and not flat and _span(d) >= 34:
+        under, edge = _layer(f'<path d="{d}"/>')
+        body = f'<path d="{d}" fill="{col}"/>{edge}'
+        return f'<g filter="url(#p)">{body}</g>' if shadow else under + body
     return f'<path d="{d}" fill="{col}"' + (' filter="url(#p)"' if shadow else "") + '/>'
+
+
+def _span(d: str) -> float:
+    """Roughly how big a path is: the larger side of the box around its absolute points."""
+    nums = [float(v) for v in re.findall(r"-?\d*\.?\d+", d)]
+    xs, ys = nums[::2], nums[1::2]
+    return max(max(xs) - min(xs), max(ys) - min(ys)) if ys else 0
+
+
+def rect(x: float, y: float, w: float, h: float, col: str, rx: float = 3, shadow: bool = False) -> str:
+    """A rectangle of card (walls, doors, planks)."""
+    return path(f"M{x + rx:g} {y:g} H{x + w - rx:g} Q{x + w:g} {y:g} {x + w:g} {y + rx:g} V{y + h - rx:g} Q{x + w:g} {y + h:g} {x + w - rx:g} {y + h:g} "
+                f"H{x + rx:g} Q{x:g} {y + h:g} {x:g} {y + h - rx:g} V{y + rx:g} Q{x:g} {y:g} {x + rx:g} {y:g}Z", col, shadow)
+
+
+def torn(d: str, col: str, core: str = "#FFFDF6") -> str:
+    """A big torn sheet (a hill, a sea, a cloud bank): ragged, with the white core of the paper showing
+    along its top edge. d must start with M and close with Z. Use two to four on a page."""
+    return (f'<g filter="url(#p)"><g filter="url(#torn)"><path d="{d}" fill="{core}" transform="translate(0 -7)"/></g>'
+            f'<g filter="url(#torn2)"><path d="{d}" fill="{col}"/></g></g>')
 
 
 def group(x: float, y: float, s: float, inner: str, flip: bool = False, shadow: bool = True, rot: float = 0) -> str:
@@ -28,15 +75,29 @@ def group(x: float, y: float, s: float, inner: str, flip: bool = False, shadow: 
     return f'<g transform="translate({x:g} {y:g}){r} scale({-s if flip else s:g} {s:g})"{f}>{inner}</g>'
 
 
+_FLAT_LIFT = '<filter id="p" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1b1b33" flood-opacity=".3"/></filter>'
+# papercraft: a tight contact shadow plus a wide soft one, as if the piece sat on foam pads
+_CRAFT_LIFT = ('<filter id="p" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="1" dy="2" stdDeviation="1" flood-color="#1b1b33" flood-opacity=".3" result="a"/>'
+               '<feDropShadow in="a" dx="3" dy="9" stdDeviation="7" flood-color="#1b1b33" flood-opacity=".34"/></filter>')
+_CRAFT_DEFS = ('<filter id="torn" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="15"/></filter>'
+               '<filter id="torn2" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter>'
+               '<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".55 .7" numOctaves="3" seed="2"/>'
+               '<feColorMatrix values="0 0 0 0 .16  0 0 0 0 .12  0 0 0 0 .1  .9 .5 0 0 -.64"/></filter>')
+
+
 def write_svg(out_dir: str, prefix: str, n: int, title: str, desc: str, stops: list, body: list) -> None:
     grad = "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in stops)
     joined = "\n".join(b for b in body if b)
+    lift, extra, grain = _FLAT_LIFT, "", ""
+    if _STYLE["craft"]:
+        lift, extra = _CRAFT_LIFT, _CRAFT_DEFS
+        grain = '\n<rect width="800" height="600" filter="url(#grain)"/>'
     doc = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="t d">\n'
            f'<title id="t">{title}</title>\n<desc id="d">{desc}</desc>\n<defs>'
            '<clipPath id="w"><rect width="800" height="600" rx="36"/></clipPath>'
-           '<filter id="p" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1b1b33" flood-opacity=".3"/></filter>'
+           f'{lift}{extra}'
            f'<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">{grad}</linearGradient>'
-           '</defs>\n<g clip-path="url(#w)"><rect width="800" height="600" fill="url(#sky)"/>\n' + joined + '\n</g>\n</svg>\n')
+           '</defs>\n<g clip-path="url(#w)"><rect width="800" height="600" fill="url(#sky)"/>\n' + joined + grain + '\n</g>\n</svg>\n')
     with open(f"{out_dir}/{prefix}-{n:02d}.svg", "w", encoding="utf-8") as fh:
         fh.write(doc)
 
