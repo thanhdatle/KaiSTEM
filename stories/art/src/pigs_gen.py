@@ -9,8 +9,9 @@ third pig = blue scarf (bricks), Mama pig = purple dress, and one grey wolf in a
 import sys
 from functools import partial
 
-from paper import CHEEK, INK, LIP, cloud, ell, group, path, stroke, sun, tufts, write_svg
+from paper import CHEEK, INK, LIP, cloud, craft, ell, group, path, stroke, sun, torn, write_svg
 
+craft()
 svg = partial(write_svg, sys.argv[1], "pigs")
 PINK, PINK_D, PINK_L = "#F4AFA6", "#D98880", "#FBD3CB"
 RED, YELLOW, BLUE = "#D4453A", "#F0B72F", "#2F6FB0"
@@ -145,7 +146,7 @@ def tree(x: float, y: float, s: float = 1, col: str = "#5E9A54") -> str:
 
 
 def fields(col: str = "#9CC766", far: str = "#7FB37A", lane: bool = True) -> list:
-    out = [path("M0 372 Q150 300 320 352 Q520 296 800 360 V600 H0Z", far), path("M0 420 Q220 384 430 414 Q640 440 800 404 V600 H0Z", col, True)]
+    out = [torn("M-20 372 Q150 300 320 352 Q520 296 820 360 V640 H-20Z", far), torn("M-20 420 Q220 384 430 414 Q640 440 820 404 V640 H-20Z", col)]
     return out + ([path("M0 540 Q220 500 420 528 Q620 552 800 520 V566 Q620 596 420 572 Q220 546 0 586Z", "#E8D09A")] if lane else [])
 
 
@@ -256,7 +257,7 @@ svg(10, "He huffed and he puffed",
 
 svg(11, "Up on the roof",
     "In the moonlight the wolf stands on the roof of the brick house and reaches for the chimney. Below him, warm light glows in the window.", NIGHT,
-    [stars([(60, 70), (150, 40), (240, 120), (640, 50), (740, 130), (700, 220), (40, 200)]), ell(130, 150, 44, 44, "#FFF3C4"), path("M0 500 Q200 470 420 500 Q640 520 800 490 V600 H0Z", "#3F5A56"),
+    [stars([(60, 70), (150, 40), (240, 120), (640, 50), (740, 130), (700, 220), (40, 200)]), ell(130, 150, 44, 44, "#FFF3C4"), torn("M-20 500 Q200 470 420 500 Q640 520 820 490 V640 H-20Z", "#3F5A56"),
      tree(70, 520, 1.3, "#2F5B50"), brick_house(400, 584, 1.55, lit=True, smoke=False), wolf(400, 200, .68, "sly", arm="knock"), tree(770, 540, 1.3, "#2F5B50")])
 
 svg(12, "Splash!",
